@@ -4,7 +4,7 @@ import { getPageText, pageUrl, siteName, siteUrl } from "@/lib/seo";
 const organizationId = `${siteUrl}/#organization`;
 const provider = { "@id": organizationId };
 
-/** Company facts, limited to what the site already states. Add legalName and sameAs (LinkedIn etc.) once confirmed. */
+/** Company facts: what the site already states, plus the legal name and LinkedIn page confirmed by the company. */
 export function siteJsonLd(locale: Locale) {
   return {
     "@context": "https://schema.org",
@@ -13,9 +13,11 @@ export function siteJsonLd(locale: Locale) {
         "@type": "Organization",
         "@id": organizationId,
         name: siteName,
+        legalName: "Adopters AI",
         alternateName: ["Adopters", "AdoptersAI"],
         url: siteUrl,
         logo: `${siteUrl}/logo.png`,
+        sameAs: ["https://www.linkedin.com/company/adoptersai/"],
         description: getPageText("home", locale).description,
         email: "maharma@adoptersai.com",
         telephone: "+972598001155",
