@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
+import Image from "next/image";
+import { LocaleLink } from "@/components/locale";
 import adoptersLogo from "@/assets/adopters-logo-reversed.png";
 
 type ButtonProps = {
@@ -36,12 +37,12 @@ export function Button({
   };
 
   return (
-    <Link
+    <LocaleLink
       className={`inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full px-6 text-center text-sm font-extrabold transition ${variants[variant]} ${className}`}
       href={href}
     >
       {children}
-    </Link>
+    </LocaleLink>
   );
 }
 
@@ -120,11 +121,11 @@ export function SectionHeader({
 
 export function Logo({ className = "" }: { className?: string }) {
   return (
-    <img
-      alt="Adopters"
+    <Image
+      alt="Adopters AI"
       className={`block h-[30px] w-[166px] object-contain ${className}`}
       height={30}
-      src={adoptersLogo.src}
+      src={adoptersLogo}
       width={166}
     />
   );

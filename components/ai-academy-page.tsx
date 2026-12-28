@@ -4,7 +4,7 @@ import { useState } from "react";
 import { AnimateIn } from "@/components/animate-in";
 import { SiteFooter, SiteHeader, type Locale } from "@/components/site-shell";
 import { Button, Container, Label } from "@/components/ui";
-import { usePersistentLocale } from "@/components/use-persistent-locale";
+import { LocaleLink, useLocale } from "@/components/locale";
 import watermarkLogo from "@/assets/watermark.png.png";
 
 function arrow(locale: Locale) {
@@ -871,12 +871,12 @@ function WaitlistSection({ locale }: { locale: Locale }) {
               </span>
               <h3 className="mt-3 text-[19px] font-black text-white">{copy.needHelp}</h3>
               <p className="mt-3 text-sm leading-6 text-muted-dark">{copy.needHelpBody}</p>
-              <a
+              <LocaleLink
                 className="mt-5 inline-flex items-center gap-2 rounded-full bg-[linear-gradient(93deg,#5be45e_2.36%,#25d99d_97.64%)] px-5 py-2.5 text-sm font-extrabold text-[#031915] shadow-[0_10px_28px_rgba(91,228,94,0.18)] transition hover:opacity-90"
                 href="/assessment"
               >
                 {copy.takeAssessment} {arrow(locale)}
-              </a>
+              </LocaleLink>
             </div>
           </div>
           </AnimateIn>
@@ -939,11 +939,11 @@ function WaitlistSection({ locale }: { locale: Locale }) {
 }
 
 export function AiAcademyPage() {
-  const [locale, setLocale] = usePersistentLocale();
+  const locale = useLocale();
 
   return (
     <div dir={locale === "ar" ? "rtl" : "ltr"} lang={locale}>
-      <SiteHeader active="AI Academy" locale={locale} setLocale={setLocale} />
+      <SiteHeader active="AI Academy" />
       <main>
         <AcademyHero locale={locale} />
         <WhySection locale={locale} />
@@ -953,7 +953,7 @@ export function AiAcademyPage() {
         <FormatsSection locale={locale} />
         <WaitlistSection locale={locale} />
       </main>
-      <SiteFooter locale={locale} />
+      <SiteFooter />
     </div>
   );
 }

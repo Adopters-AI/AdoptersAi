@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { AnimateIn } from "@/components/animate-in";
 import { SiteFooter, SiteHeader, type Locale } from "@/components/site-shell";
-import { usePersistentLocale } from "@/components/use-persistent-locale";
+import { LocaleLink, useLocale } from "@/components/locale";
 import { Container, Label } from "@/components/ui";
 import watermarkLogo from "@/assets/watermark.png.png";
 
@@ -571,7 +571,7 @@ function ResultPanel({
 
             {/* CTAs */}
             <div className="mt-8 flex flex-wrap gap-3">
-              <a
+              <LocaleLink
                 className="inline-flex min-h-11 items-center justify-center rounded-full px-7 text-sm font-extrabold transition"
                 href={result.primaryCTA.href}
                 style={{ backgroundColor: "#68DB7D", color: "#031915" }}
@@ -579,8 +579,8 @@ function ResultPanel({
                 onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.backgroundColor = "#68DB7D"; }}
               >
                 {result.primaryCTA.label}
-              </a>
-              <a
+              </LocaleLink>
+              <LocaleLink
                 className="inline-flex min-h-11 items-center justify-center rounded-full border px-7 text-sm font-extrabold transition"
                 href={result.secondaryCTA.href}
                 style={{ borderColor: "#23483D", color: "#F3F5F4" }}
@@ -588,7 +588,7 @@ function ResultPanel({
                 onMouseLeave={(e) => { (e.currentTarget as HTMLAnchorElement).style.borderColor = "#23483D"; }}
               >
                 {result.secondaryCTA.label}
-              </a>
+              </LocaleLink>
             </div>
           </div>
 
@@ -734,17 +734,17 @@ function QuizSection({ locale }: { locale: Locale }) {
 }
 
 export function AssessmentPage() {
-  const [locale, setLocale] = usePersistentLocale();
+  const locale = useLocale();
   const isAr = locale === "ar";
 
   return (
     <div dir={isAr ? "rtl" : "ltr"} lang={locale} style={{ backgroundColor: "#071915" }}>
-      <SiteHeader active="" locale={locale} setLocale={setLocale} />
+      <SiteHeader active="" />
       <main>
         <AssessmentHero locale={locale} />
         <QuizSection locale={locale} />
       </main>
-      <SiteFooter locale={locale} />
+      <SiteFooter />
     </div>
   );
 }

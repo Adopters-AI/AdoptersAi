@@ -6,11 +6,12 @@ import googleLogo from "@/assets/ImageWithFallback-2.png";
 import openAiLogo from "@/assets/openai-logo.png";
 import microsoftLogo from "@/assets/microsoft2.png";
 import watermarkLogo from "@/assets/watermark.png.png";
-import Link from "next/link";
 import { SiteFooter, SiteHeader, type Locale } from "@/components/site-shell";
 import { Button, Container, Label, SectionHeader } from "@/components/ui";
 import { AnimateIn } from "@/components/animate-in";
-import { usePersistentLocale } from "@/components/use-persistent-locale";
+import { FaqSection } from "@/components/faq-section";
+import { companyFaqs } from "@/content/faqs";
+import { LocaleLink, useLocale } from "@/components/locale";
 
 const copy = {
   en: {
@@ -459,12 +460,12 @@ function ServicesSection({ locale }: { locale: Locale }) {
               <Label dark>{section.label}</Label>
               <h2 className="mt-4 text-4xl font-black md:text-5xl">{section.title}</h2>
             </div>
-            <Link
+            <LocaleLink
               className="inline-flex min-h-11 items-center justify-center rounded-xl bg-[linear-gradient(93deg,#5be45e_2.36%,#25d99d_97.64%)] px-6 text-sm font-extrabold text-brand-dark transition hover:opacity-90"
               href="/services"
             >
               {section.cta} {arrow(locale)}
-            </Link>
+            </LocaleLink>
           </div>
         </AnimateIn>
         <div className="mt-12 grid gap-5 md:grid-cols-3">
@@ -523,12 +524,12 @@ function ProductsSection({ locale }: { locale: Locale }) {
             </span>
           </div>
           <p className="mt-5 max-w-[740px] text-base leading-7 text-muted-light">{section.description}</p>
-          <a
+          <LocaleLink
             className="mt-7 inline-flex text-sm font-bold text-[#1e6d69] transition-colors hover:text-brand-mint"
             href="/products"
           >
             {section.link} {arrow(locale)}
-          </a>
+          </LocaleLink>
         </article>
         </AnimateIn>
       </Container>
@@ -560,9 +561,9 @@ function UseCasesSection({ locale }: { locale: Locale }) {
             <article className="flex h-full flex-col rounded-xl border border-white/10 bg-brand-card-soft/30 p-8">
               <h3 className="text-[12px] font-black uppercase leading-5 tracking-[0.12em] text-gradient-green">{useCase.title}</h3>
               <p className="mt-5 flex-1 text-sm font-light leading-6 text-white">{useCase.body}</p>
-              <a className="mt-7 inline-flex border-t border-white/10 pt-5 text-xs font-semibold text-gradient-green transition-opacity hover:opacity-75" href={`/use-cases?category=${useCaseSlugs[idx]}#use-case-filter`}>
+              <LocaleLink className="mt-7 inline-flex border-t border-white/10 pt-5 text-xs font-semibold text-gradient-green transition-opacity hover:opacity-75" href={`/use-cases?category=${useCaseSlugs[idx]}#use-case-filter`}>
                 {section.link} {arrow(locale)}
-              </a>
+              </LocaleLink>
             </article>
             </AnimateIn>
           ))}
@@ -635,12 +636,12 @@ function CTASection({ locale }: { locale: Locale }) {
 }
 
 export function HomePage() {
-  const [locale, setLocale] = usePersistentLocale();
+  const locale = useLocale();
   const current = copy[locale];
 
   return (
     <div dir={current.dir} lang={locale}>
-      <SiteHeader locale={locale} setLocale={setLocale} />
+      <SiteHeader />
       <main>
         <Hero locale={locale} />
         <LifecycleSection locale={locale} />
@@ -648,9 +649,14 @@ export function HomePage() {
         <ProductsSection locale={locale} />
         <UseCasesSection locale={locale} />
         <TechnologySection locale={locale} />
+        <FaqSection
+          faqs={companyFaqs[locale]}
+          label={locale === "ar" ? "الأسئلة الشائعة" : "FAQ"}
+          title={locale === "ar" ? "أسئلة شائعة عن Adopters AI" : "Common questions about Adopters AI."}
+        />
         <CTASection locale={locale} />
       </main>
-      <SiteFooter locale={locale} />
+      <SiteFooter />
     </div>
   );
 }

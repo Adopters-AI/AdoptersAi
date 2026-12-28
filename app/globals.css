@@ -31,7 +31,6 @@
   --color-border-light: var(--border-light);
   --font-sans: var(--font-inter), Arial, Helvetica, sans-serif;
   --font-arabic: var(--font-almarai), Tahoma, Arial, sans-serif;
-  --font-arabic-original: var(--font-almarai-original), Tahoma, Arial, sans-serif;
   --font-poppins: var(--font-poppins-raw), Arial, Helvetica, sans-serif;
 }
 
@@ -180,6 +179,11 @@
 [data-animate][data-visible="true"] {
   opacity: 1 !important;
   transform: none !important;
+}
+
+/* Content must be readable when JavaScript never runs. */
+@media (scripting: none) {
+  [data-animate] { opacity: 1 !important; transform: none !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {

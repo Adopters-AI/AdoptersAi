@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
-import { LanguageToggle, type Locale } from "@/components/language-toggle";
+import { LanguageToggle } from "@/components/language-toggle";
+import { LocaleLink, useLocale } from "@/components/locale";
 import { Button, Container, Logo } from "@/components/ui";
+import type { Locale } from "@/lib/locales";
 
 const shellContent = {
   en: {
@@ -89,20 +90,10 @@ function isActiveItem(active: string, item: string) {
   );
 }
 
-export function SiteHeader({
-  locale,
-  setLocale,
-  active = "Home",
-  allowArabic = true
-}: {
-  locale: Locale;
-  setLocale: (locale: Locale) => void;
-  active?: string;
-  allowArabic?: boolean;
-}) {
-  const effectiveLocale = allowArabic ? locale : "en";
-  const content = shellContent[effectiveLocale];
-  const isAr = effectiveLocale === "ar";
+export function SiteHeader({ active = "Home" }: { active?: string }) {
+  const locale = useLocale();
+  const content = shellContent[locale];
+  const isAr = locale === "ar";
   const [menuOpen, setMenuOpen] = useState(false);
 
   // While the mobile menu is open: stop the page scrolling behind it, and let Escape close it.
@@ -123,9 +114,9 @@ export function SiteHeader({
   return (
     <header className="sticky top-0 z-50 border-b border-white/[0.14] bg-brand-darker text-white">
       <Container className="flex h-[77px] items-center justify-between">
-        <Link href="/" aria-label="Return to Adopters home">
+        <LocaleLink href="/" aria-label="Return to Adopters home">
           <Logo />
-        </Link>
+        </LocaleLink>
         {/* Desktop nav */}
         <nav
           className={`hidden items-center text-center font-semibold text-[#A7BDB6] md:flex ${
@@ -133,7 +124,7 @@ export function SiteHeader({
           }`}
         >
           {content.nav.map(([item, href]) => (
-            <Link
+            <LocaleLink
               className={`border-b py-2 transition hover:text-brand-green ${
                 isActiveItem(active, item) ? "border-brand-green text-brand-green" : "border-transparent"
               }`}
@@ -141,19 +132,19 @@ export function SiteHeader({
               key={item}
             >
               {item}
-            </Link>
+            </LocaleLink>
           ))}
         </nav>
         {/* Desktop CTA */}
         <div className="hidden items-center gap-3 md:flex">
-          {allowArabic ? <LanguageToggle locale={locale} onChange={setLocale} /> : null}
+          <LanguageToggle />
           <Button className="min-h-10 px-5 text-xs" href="/contact">
-            {content.bookCall} {arrow(effectiveLocale)}
+            {content.bookCall} {arrow(locale)}
           </Button>
         </div>
         {/* Mobile: hamburger */}
         <div className="flex items-center gap-2 md:hidden">
-          {allowArabic ? <LanguageToggle locale={locale} onChange={setLocale} /> : null}
+          <LanguageToggle />
           <button
             aria-expanded={menuOpen}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -180,7 +171,7 @@ export function SiteHeader({
           <Container>
             <nav className={`flex flex-col ${isAr ? "text-right" : ""}`}>
               {content.nav.map(([item, href]) => (
-                <Link
+                <LocaleLink
                   className={`border-b border-white/[0.06] py-4 text-sm font-extrabold transition hover:text-brand-green ${
                     isActiveItem(active, item) ? "text-brand-green" : "text-white opacity-80"
                   }`}
@@ -189,16 +180,16 @@ export function SiteHeader({
                   onClick={() => setMenuOpen(false)}
                 >
                   {item}
-                </Link>
+                </LocaleLink>
               ))}
             </nav>
-            <Link
+            <LocaleLink
               className="mt-4 inline-flex w-full min-h-11 items-center justify-center rounded-full bg-[linear-gradient(93deg,#5be45e_2.36%,#25d99d_97.64%)] px-6 text-sm font-extrabold text-brand-dark shadow-[0_10px_28px_rgba(91,228,94,0.18)] transition hover:opacity-90"
               href="/contact"
               onClick={() => setMenuOpen(false)}
             >
-              {content.bookCall} {arrow(effectiveLocale)}
-            </Link>
+              {content.bookCall} {arrow(locale)}
+            </LocaleLink>
           </Container>
         </div>
       )}
@@ -206,10 +197,10 @@ export function SiteHeader({
   );
 }
 
-export function SiteFooter({ locale, allowArabic = true }: { locale: Locale; allowArabic?: boolean }) {
-  const effectiveLocale = allowArabic ? locale : "en";
-  const content = shellContent[effectiveLocale];
-  const isAr = effectiveLocale === "ar";
+export function SiteFooter() {
+  const locale = useLocale();
+  const content = shellContent[locale];
+  const isAr = locale === "ar";
 
   return (
     <footer className="border-t border-white/[0.08] bg-brand-dark py-20 text-white" id="contact">
@@ -226,9 +217,9 @@ export function SiteFooter({ locale, allowArabic = true }: { locale: Locale; all
                 <ul className="mt-5 space-y-4 text-sm text-muted-dark">
                   {items.map((item) => (
                     <li key={item}>
-                      <Link className="transition hover:text-brand-green" href={footerItemHref(item)}>
+                      <LocaleLink className="transition hover:text-brand-green" href={footerItemHref(item)}>
                         {item}
-                      </Link>
+                      </LocaleLink>
                     </li>
                   ))}
                 </ul>

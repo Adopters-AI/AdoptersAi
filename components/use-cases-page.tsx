@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { SiteFooter, SiteHeader, type Locale } from "@/components/site-shell";
 import { Button, Container, Label } from "@/components/ui";
 import { AnimateIn } from "@/components/animate-in";
-import { usePersistentLocale } from "@/components/use-persistent-locale";
+import { useLocale } from "@/components/locale";
 import watermarkLogo from "@/assets/watermark.png.png";
 
 import alsLogo from "@/assets/casses/als.png";
@@ -222,7 +222,7 @@ const pageCopy = {
 } as const;
 
 export function UseCasesPage() {
-  const [locale, setLocale] = usePersistentLocale();
+  const locale = useLocale();
   const isAr = locale === "ar";
   const content = pageCopy[locale];
   const [activeCategory, setActiveCategory] = useState<UseCaseCategory>("all");
@@ -249,7 +249,7 @@ export function UseCasesPage() {
 
   return (
     <main className="min-h-screen bg-paper" dir={isAr ? "rtl" : "ltr"} lang={locale}>
-      <SiteHeader active="Use Cases" locale={locale} setLocale={setLocale} />
+      <SiteHeader active="Use Cases" />
 
       <section className="hero-grid relative text-white">
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -388,7 +388,7 @@ export function UseCasesPage() {
         </Container>
       </section>
 
-      <SiteFooter locale={locale} />
+      <SiteFooter />
     </main>
   );
 }

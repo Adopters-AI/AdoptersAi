@@ -3,7 +3,9 @@
 import { useState, useRef, useEffect } from "react";
 import { AnimateIn } from "@/components/animate-in";
 import { SiteFooter, SiteHeader, type Locale } from "@/components/site-shell";
-import { usePersistentLocale } from "@/components/use-persistent-locale";
+import { FaqSection } from "@/components/faq-section";
+import { LocaleLink, useLocale } from "@/components/locale";
+import { contactFaqs } from "@/content/faqs";
 import { Container, Label } from "@/components/ui";
 import watermarkLogo from "@/assets/watermark.png.png";
 
@@ -19,44 +21,6 @@ const contactDetailsAr: { label: string; value: string; href?: string; green: bo
   { label: "رقم الهاتف", value: "+972 598 00 11 55", href: "tel:+972598001155", green: true },
   { label: "الموقع الإلكتروني", value: "adoptersai.com", href: "https://adoptersai.com", green: true },
   { label: "العنوان", value: "رام الله · فلسطين", green: false }
-];
-
-const faqsEn = [
-  {
-    q: "What should I include in the message?",
-    a: "A short description of the challenge or opportunity you want to address, your goals, and any details about your current data or systems. This helps the team understand your needs and point you to the right path."
-  },
-  {
-    q: "Can I ask for an Adopters Intelligent demo?",
-    a: "Yes — select 'Products' in the Topic field and mention Adopters Intelligent in your message. We'll set up a walkthrough."
-  },
-  {
-    q: "Can I ask about Pulse even though it is coming soon?",
-    a: "Absolutely. Share your interest and use case in the message and we'll loop you in when Pulse is available for pilots."
-  },
-  {
-    q: "Can I start with the assessment instead?",
-    a: "Yes. The 60-second assessment is a great first step if you're not sure which service fits your context."
-  }
-];
-
-const faqsAr = [
-  {
-    q: "ما المعلومات التي يُفضل تضمينها في الرسالة؟",
-    a: "وصف مختصر للتحدي أو الفرصة التي تسعى لمعالجتها، والأهداف المرجوة، وأي معلومات حول البيانات أو الأنظمة الحالية. يساعد ذلك الفريق على فهم احتياجاتك وتوجيهك إلى المسار الأنسب."
-  },
-  {
-    q: "هل يمكنني طلب عرض توضيحي لـ Adopters Intelligent؟",
-    a: "نعم — اختر 'المنتجات' في حقل الموضوع واذكر Adopters Intelligent في رسالتك، وسنقوم بترتيب جلسة استعراض للمنتج."
-  },
-  {
-    q: "هل يمكنني الاستفسار عن Pulse رغم أنه لم يُطلق بعد؟",
-    a: "بالتأكيد. شاركنا اهتمامك وحالة الاستخدام في الرسالة، وسنتواصل معك فور توفر Pulse للتجربة."
-  },
-  {
-    q: "هل يمكنني البدء بالتقييم أولًا؟",
-    a: "نعم. يُعد التقييم السريع (60 ثانية) نقطة انطلاق ممتازة إذا لم تكن متأكدًا من الخدمة الأنسب لوضعك."
-  }
 ];
 
 const topicOptionsEn = ["AI Strategy & Roadmap", "AI Professional Services", "AI Managed Services", "Adopters Intelligent", "Adopters Pulse", "AI Academy", "Assessment Follow-up", "Partnership", "General"];
@@ -438,12 +402,12 @@ function ContactFormSection({ locale }: { locale: Locale }) {
             <div className="rounded-[20px] border border-[rgba(135,190,175,0.20)] bg-[linear-gradient(98deg,rgba(91,228,94,0.12)_0%,rgba(37,217,157,0.12)_100%)] p-6 shadow-[0_24px_70px_0_rgba(0,0,0,0.18)]">
               <h3 className="text-[17px] font-black leading-snug text-white">{content.notReadyTitle}</h3>
               <p className="mt-3 text-sm leading-6 text-muted-dark">{content.notReadyBody}</p>
-              <a
+              <LocaleLink
                 className="mt-5 inline-flex w-full items-center justify-center whitespace-nowrap rounded-full bg-[linear-gradient(93deg,#5be45e_2.36%,#25d99d_97.64%)] px-5 py-2.5 text-sm font-extrabold text-[#031915] shadow-[0_10px_28px_rgba(91,228,94,0.18)] transition hover:opacity-90"
                 href="/assessment"
               >
                 {content.notReadyCta} {isAr ? "←" : "→"}
-              </a>
+              </LocaleLink>
             </div>
           </div>
           </AnimateIn>
@@ -453,70 +417,19 @@ function ContactFormSection({ locale }: { locale: Locale }) {
   );
 }
 
-function FaqSection({ locale }: { locale: Locale }) {
-  const content = pageCopy[locale];
-  const isAr = locale === "ar";
-  const faqs = isAr ? faqsAr : faqsEn;
-  const [openIndex, setOpenIndex] = useState<number>(0);
-
-  return (
-    <section className="bg-paper py-24 text-[#031915] md:py-[92px]">
-      <Container className={isAr ? "text-right" : ""}>
-        <AnimateIn variant="up">
-          <Label>{content.faqLabel}</Label>
-          <h2 className="mt-5 max-w-[480px] text-[36px] font-black leading-[1.1] md:text-[44px]">
-            {content.faqTitle}
-          </h2>
-        </AnimateIn>
-        <div className="mt-12 divide-y divide-border-light border-t border-border-light">
-          {faqs.map((faq, i) => (
-            <AnimateIn delay={i * 80} key={faq.q} variant="up">
-            <div>
-              <button
-                aria-controls={`faq-panel-${i}`}
-                aria-expanded={openIndex === i}
-                className="flex w-full items-center justify-between gap-8 py-5"
-                id={`faq-trigger-${i}`}
-                onClick={() => setOpenIndex(openIndex === i ? -1 : i)}
-                type="button"
-              >
-                <span className="text-[15px] font-black text-[#031915]">{faq.q}</span>
-                <span aria-hidden="true" className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-border-light text-sm text-[#031915]">
-                  {openIndex === i ? "×" : "+"}
-                </span>
-              </button>
-              {openIndex === i && (
-                <p
-                  aria-labelledby={`faq-trigger-${i}`}
-                  className={`pb-5 text-sm leading-6 text-muted-light ${isAr ? "pl-14" : "pr-14"}`}
-                  id={`faq-panel-${i}`}
-                  role="region"
-                >
-                  {faq.a}
-                </p>
-              )}
-            </div>
-            </AnimateIn>
-          ))}
-        </div>
-      </Container>
-    </section>
-  );
-}
-
 export function ContactPage() {
-  const [locale, setLocale] = usePersistentLocale();
+  const locale = useLocale();
   const isAr = locale === "ar";
 
   return (
     <div dir={isAr ? "rtl" : "ltr"} lang={locale}>
-      <SiteHeader active="Contact" locale={locale} setLocale={setLocale} />
+      <SiteHeader active="Contact" />
       <main>
         <ContactHero locale={locale} />
         <ContactFormSection locale={locale} />
-        <FaqSection locale={locale} />
+        <FaqSection faqs={contactFaqs[locale]} label={pageCopy[locale].faqLabel} title={pageCopy[locale].faqTitle} />
       </main>
-      <SiteFooter locale={locale} />
+      <SiteFooter />
     </div>
   );
 }
