@@ -23,7 +23,7 @@ export function GET() {
     "## Pages in Arabic",
     links("ar").join("\n"),
     "## Questions and answers",
-    companyFaqs.en.map(({ q, a }) => `### ${q}\n\n${a}`).join("\n\n")
+    companyFaqs.map(({ q, a }) => `### ${q}\n\n${a}`).join("\n\n")
   ].join("\n\n");
 
   return new Response(`${body}\n`, { headers: { "Content-Type": "text/plain; charset=utf-8" } });

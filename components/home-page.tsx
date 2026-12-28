@@ -9,8 +9,6 @@ import watermarkLogo from "@/assets/watermark.png.png";
 import { SiteFooter, SiteHeader, type Locale } from "@/components/site-shell";
 import { Button, Container, Label, SectionHeader } from "@/components/ui";
 import { AnimateIn } from "@/components/animate-in";
-import { FaqSection } from "@/components/faq-section";
-import { companyFaqs } from "@/content/faqs";
 import { LocaleLink, useLocale } from "@/components/locale";
 
 const copy = {
@@ -649,11 +647,6 @@ export function HomePage() {
         <ProductsSection locale={locale} />
         <UseCasesSection locale={locale} />
         <TechnologySection locale={locale} />
-        <FaqSection
-          faqs={companyFaqs[locale]}
-          label={locale === "ar" ? "الأسئلة الشائعة" : "FAQ"}
-          title={locale === "ar" ? "أسئلة شائعة عن Adopters AI" : "Common questions about Adopters AI."}
-        />
         <CTASection locale={locale} />
       </main>
       <SiteFooter />
