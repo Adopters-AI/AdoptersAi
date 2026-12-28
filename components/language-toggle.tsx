@@ -1,25 +1,22 @@
 "use client";
 
-export type Locale = "en" | "ar";
+import { usePathname } from "next/navigation";
+import { useLocale } from "@/components/locale";
+import { counterpartPath } from "@/lib/locales";
 
-export function LanguageToggle({
-  locale,
-  onChange
-}: {
-  locale: Locale;
-  onChange: (locale: Locale) => void;
-}) {
+export function LanguageToggle() {
+  const locale = useLocale();
   const nextLocale = locale === "en" ? "ar" : "en";
-  const label = locale === "ar" ? "En" : "عربي";
 
   return (
-    <button
+    <a
       aria-label={locale === "ar" ? "Switch to English" : "التبديل إلى العربية"}
       className="rounded-full border border-brand-green bg-brand-green px-3 py-1.5 text-[11px] font-black text-[#031915] transition hover:opacity-90"
-      onClick={() => onChange(nextLocale)}
-      type="button"
+      href={counterpartPath(usePathname(), locale)}
+      hrefLang={nextLocale}
+      lang={nextLocale}
     >
-      {label}
-    </button>
+      {locale === "ar" ? "En" : "عربي"}
+    </a>
   );
 }

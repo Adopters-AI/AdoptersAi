@@ -3,7 +3,9 @@
 import { SiteFooter, SiteHeader, type Locale } from "@/components/site-shell";
 import { Button, Container, Label } from "@/components/ui";
 import { AnimateIn } from "@/components/animate-in";
-import { usePersistentLocale } from "@/components/use-persistent-locale";
+import { JsonLd } from "@/components/json-ld";
+import { servicesJsonLd } from "@/lib/structured-data";
+import { useLocale } from "@/components/locale";
 import watermarkLogo from "@/assets/watermark.png.png";
 
 const serviceLinesEn = [
@@ -544,13 +546,14 @@ function ServicesCTA({ locale }: { locale: Locale }) {
 }
 
 export function ServicesPage() {
-  const [locale, setLocale] = usePersistentLocale();
+  const locale = useLocale();
   const detailSections = locale === "ar" ? detailSectionsAr : detailSectionsEn;
 
   return (
     <div dir={locale === "ar" ? "rtl" : "ltr"} lang={locale}>
-      <SiteHeader active="Services" locale={locale} setLocale={setLocale} />
+      <SiteHeader active="Services" />
       <main>
+        <JsonLd data={servicesJsonLd(locale === "ar" ? serviceLinesAr : serviceLinesEn, detailSections, locale)} />
         <ServiceHero locale={locale} />
         <ServiceLinesSection locale={locale} />
         {detailSections.map((section) => (
@@ -558,7 +561,7 @@ export function ServicesPage() {
         ))}
         <ServicesCTA locale={locale} />
       </main>
-      <SiteFooter locale={locale} />
+      <SiteFooter />
     </div>
   );
 }

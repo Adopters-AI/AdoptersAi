@@ -3,7 +3,9 @@
 import { SiteFooter, SiteHeader, type Locale } from "@/components/site-shell";
 import { Button, Container, Label } from "@/components/ui";
 import { AnimateIn } from "@/components/animate-in";
-import { usePersistentLocale } from "@/components/use-persistent-locale";
+import { JsonLd } from "@/components/json-ld";
+import { productJsonLd } from "@/lib/structured-data";
+import { useLocale } from "@/components/locale";
 import watermarkLogo from "@/assets/watermark.png.png";
 
 const heroProductTagsEn = ["Institutional intelligence", "GraphRAG", "White-label"];
@@ -378,17 +380,24 @@ function ProductsCTA({ locale }: { locale: Locale }) {
 }
 
 export function ProductsPage() {
-  const [locale, setLocale] = usePersistentLocale();
+  const locale = useLocale();
 
   return (
     <div dir={locale === "ar" ? "rtl" : "ltr"} lang={locale}>
-      <SiteHeader active="Products" locale={locale} setLocale={setLocale} />
+      <SiteHeader active="Products" />
       <main>
+        <JsonLd
+          data={productJsonLd(
+            pageCopy[locale].sectionBody,
+            (locale === "ar" ? intelligentFeaturesAr : intelligentFeaturesEn).map(([, title]) => title),
+            locale
+          )}
+        />
         <ProductsHero locale={locale} />
         <IntelligentSection locale={locale} />
         <ProductsCTA locale={locale} />
       </main>
-      <SiteFooter locale={locale} />
+      <SiteFooter />
     </div>
   );
 }
