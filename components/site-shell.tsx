@@ -90,7 +90,7 @@ function isActiveItem(active: string, item: string) {
   );
 }
 
-export function SiteHeader({ active = "Home" }: { active?: string }) {
+export function SiteHeader({ active = "Home", showLanguageToggle = true }: { active?: string; showLanguageToggle?: boolean }) {
   const locale = useLocale();
   const content = shellContent[locale];
   const isAr = locale === "ar";
@@ -137,14 +137,14 @@ export function SiteHeader({ active = "Home" }: { active?: string }) {
         </nav>
         {/* Desktop CTA */}
         <div className="hidden items-center gap-3 md:flex">
-          <LanguageToggle />
+          {showLanguageToggle ? <LanguageToggle /> : null}
           <Button className="min-h-10 px-5 text-xs" href="/contact">
             {content.bookCall} {arrow(locale)}
           </Button>
         </div>
         {/* Mobile: hamburger */}
         <div className="flex items-center gap-2 md:hidden">
-          <LanguageToggle />
+          {showLanguageToggle ? <LanguageToggle /> : null}
           <button
             aria-expanded={menuOpen}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
