@@ -4,6 +4,13 @@ import { hasArabic, localizePath, pagePaths, type Locale, type PageKey } from "@
 export const siteUrl = "https://adoptersai.com";
 export const siteName = "Adopters AI";
 
+/** Metadata shared by the English and Arabic root layouts. Pages inherit it unless they set the same field. */
+export const rootMetadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  // Proves domain ownership for the ChatGPT business profile. Keep it in place, or verification can lapse.
+  other: { "business-profile-verification": "1kHGny2nEDI278DiroC6sBtSa35GGXxf4NsKRtQmJTg" }
+};
+
 type PageText = { title: string; description: string };
 
 /** Search titles and descriptions. The home title is used as is; the others get " | Adopters AI" appended. */
