@@ -53,6 +53,10 @@ export function siteJsonLd(locale: Locale) {
         email: "maharma@adoptersai.com",
         telephone: "+972598001155",
         address: { "@type": "PostalAddress", addressLocality: "Ramallah", addressCountry: "PS" },
+        areaServed: [
+          { "@type": "City", name: locale === "ar" ? "رام الله" : "Ramallah" },
+          { "@type": "Country", name: locale === "ar" ? "فلسطين" : "Palestine" }
+        ],
         contactPoint: {
           "@type": "ContactPoint",
           contactType: "sales",

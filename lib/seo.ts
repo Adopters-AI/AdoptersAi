@@ -19,24 +19,24 @@ export const pageText: Record<Exclude<PageKey, "prdi">, Record<Locale, PageText>
     en: {
       title: "Adopters AI | Enterprise AI Systems Integrator & Solutions",
       description:
-        "Adopters AI is an enterprise AI systems integrator. We take organizations from AI strategy to deployed agents, intelligence platforms, and managed AI operations."
+        "Enterprise AI systems integrator in Ramallah, Palestine. Adopters AI takes organizations from AI strategy to deployed agents, platforms, and managed AI operations."
     },
     ar: {
       title: "Adopters AI | حلول وتكامل أنظمة الذكاء الاصطناعي للمؤسسات",
       description:
-        "Adopters AI مكامل أنظمة ذكاء اصطناعي للمؤسسات. ننقل المؤسسات من استراتيجية الذكاء الاصطناعي إلى وكلاء مُفعّلين ومنصات ذكاء وتشغيل مُدار للأنظمة."
+        "Adopters AI مكامل أنظمة ذكاء اصطناعي للمؤسسات في رام الله، فلسطين. ننقل المؤسسات من الاستراتيجية إلى وكلاء مُفعّلين ومنصات ذكاء وتشغيل مُدار للأنظمة."
     }
   },
   services: {
     en: {
       title: "Enterprise AI Consulting & Integration Services",
       description:
-        "Enterprise AI services: AI strategy and governance, pilots, systems integration, data platforms, MLOps, and managed AI operations."
+        "Enterprise AI services from Ramallah, Palestine: AI strategy and governance, pilots, systems integration, data platforms, MLOps, and managed operations."
     },
     ar: {
       title: "استشارات وخدمات تكامل الذكاء الاصطناعي للمؤسسات",
       description:
-        "خدمات الذكاء الاصطناعي للمؤسسات: الاستراتيجية والحوكمة، والمشاريع التجريبية، وتكامل الأنظمة، ومنصات البيانات، وMLOps، والتشغيل المُدار."
+        "خدمات الذكاء الاصطناعي للمؤسسات من رام الله، فلسطين: الاستراتيجية والحوكمة، والمشاريع التجريبية، وتكامل الأنظمة، ومنصات البيانات، وMLOps، والتشغيل المُدار."
     }
   },
   products: {
@@ -95,12 +95,12 @@ export const pageText: Record<Exclude<PageKey, "prdi">, Record<Locale, PageText>
     en: {
       title: "Book an Enterprise AI Consultation",
       description:
-        "Tell us where you are and we'll help you choose the right AI path: strategy, product demo, build support, or managed operations."
+        "Contact Adopters AI in Ramallah, Palestine. We'll help you choose the right AI path: strategy, product demo, build support, or managed operations."
     },
     ar: {
       title: "احجز استشارة في الذكاء الاصطناعي للمؤسسات",
       description:
-        "أخبرنا أين أنت اليوم، وسنساعدك في اختيار المسار الأنسب للذكاء الاصطناعي: استراتيجية، أو عرض منتج، أو دعم التنفيذ، أو تشغيل مُدار."
+        "تواصل مع Adopters AI في رام الله، فلسطين، وسنساعدك في اختيار المسار الأنسب للذكاء الاصطناعي: استراتيجية، أو عرض منتج، أو دعم التنفيذ، أو تشغيل مُدار."
     }
   }
 };
