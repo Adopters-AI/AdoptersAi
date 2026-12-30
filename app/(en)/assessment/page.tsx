@@ -1,14 +1,14 @@
 import { JsonLd } from "@/components/json-ld";
 import { AssessmentPage } from "@/components/assessment-page";
 import { pageMetadata } from "@/lib/seo";
-import { breadcrumbJsonLd } from "@/lib/structured-data";
+import { pageJsonLd } from "@/lib/structured-data";
 
 export const metadata = pageMetadata("assessment", "en");
 
 export default function Page() {
   return (
     <>
-      <JsonLd data={breadcrumbJsonLd("assessment", "en", "AI Assessment")} />
+      <JsonLd data={pageJsonLd("assessment", "en", "AI Assessment")} />
       <AssessmentPage />
     </>
   );
