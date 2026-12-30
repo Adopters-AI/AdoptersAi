@@ -4,6 +4,36 @@ import { getPageText, pageUrl, siteName, siteUrl } from "@/lib/seo";
 const organizationId = `${siteUrl}/#organization`;
 const provider = { "@id": organizationId };
 
+/** Topics the services and products pages cover. Do not list anything the site does not offer. */
+const expertise: Record<Locale, string[]> = {
+  en: [
+    "Enterprise AI",
+    "AI systems integration",
+    "AI strategy and roadmaps",
+    "AI readiness assessment",
+    "AI governance and compliance",
+    "AI agents",
+    "Data platform engineering",
+    "MLOps",
+    "AI managed services",
+    "GraphRAG and knowledge graphs",
+    "Arabic natural language processing"
+  ],
+  ar: [
+    "الذكاء الاصطناعي للمؤسسات",
+    "تكامل أنظمة الذكاء الاصطناعي",
+    "استراتيجية الذكاء الاصطناعي",
+    "تقييم جاهزية الذكاء الاصطناعي",
+    "حوكمة الذكاء الاصطناعي والامتثال",
+    "وكلاء الذكاء الاصطناعي",
+    "هندسة منصات البيانات",
+    "MLOps",
+    "الخدمات المُدارة للذكاء الاصطناعي",
+    "GraphRAG والرسوم البيانية المعرفية",
+    "معالجة اللغة العربية"
+  ]
+};
+
 /** Company facts: what the site already states, plus the legal name and LinkedIn page confirmed by the company. */
 export function siteJsonLd(locale: Locale) {
   return {
@@ -19,6 +49,7 @@ export function siteJsonLd(locale: Locale) {
         logo: `${siteUrl}/logo.png`,
         sameAs: ["https://www.linkedin.com/company/adoptersai/"],
         description: getPageText("home", locale).description,
+        knowsAbout: expertise[locale],
         email: "maharma@adoptersai.com",
         telephone: "+972598001155",
         address: { "@type": "PostalAddress", addressLocality: "Ramallah", addressCountry: "PS" },
