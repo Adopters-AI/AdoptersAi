@@ -5,6 +5,7 @@ import { SiteFooter, SiteHeader, type Locale } from "@/components/site-shell";
 import { Button, Container, Label } from "@/components/ui";
 import { AnimateIn } from "@/components/animate-in";
 import { useLocale } from "@/components/locale";
+import { useCaseCards, useCaseCategories, type UseCaseCategory } from "@/content/use-cases";
 import watermarkLogo from "@/assets/watermark.png.png";
 
 import alsLogo from "@/assets/casses/als.png";
@@ -37,77 +38,6 @@ import worten21Logo from "@/assets/casses/Worten-21.png";
 import worten22Logo from "@/assets/casses/Worten-22.png";
 import worten23Logo from "@/assets/casses/Worten-23.png";
 
-const useCaseCategories = [
-  {
-    id: "all",
-    en: {
-      label: "All",
-      title: "Find the use cases most relevant to your sector.",
-      body: "Each card shows the challenge, the AI workflow, and the operational result in a simple format."
-    },
-    ar: {
-      label: "الكل",
-      title: "ابحث عن حالات الاستخدام الأكثر ملاءمة لقطاعك المؤسسي.",
-      body: "تعرض كل بطاقة التحدي، وآلية عمل الذكاء الاصطناعي، والنتيجة التشغيلية المتوقعة ضمن قالب مبسط وسهل الاستعراض."
-    }
-  },
-  {
-    id: "retail",
-    en: {
-      label: "Retail & Consumer",
-      title: "Margins are made in milliseconds.",
-      body: "Six implementations for retailers, brands, and consumer platforms — built to handle peak-day traffic, regulated promotions, and multi-channel inventory."
-    },
-    ar: {
-      label: "التجزئة والمستهلك",
-      title: "الهوامش الربحية تُصنع في أجزاء من الثانية.",
-      body: "ستة تطبيقات عملية مخصصة لقطاع التجزئة والعلامات التجارية والمنصات الاستهلاكية، صُممت للتعامل مع ذروة الطلب، والعروض الترويجية الخاضعة للضوابط، وإدارة المخزون عبر القنوات المتعددة."
-    }
-  },
-  {
-    id: "healthcare",
-    en: {
-      label: "Healthcare & Public",
-      title: "Better triage. Faster service.",
-      body: "Six implementations for hospitals, payers, ministries, and municipalities — built to clinical safety standards and audited for fairness, transparency, and PDPL/GDPR compliance."
-    },
-    ar: {
-      label: "الرعاية الصحية والقطاع العام",
-      title: "رعاية أفضل. خدمة أسرع.",
-      body: "ستة تطبيقات عملية للمستشفيات وشركات التأمين والوزارات والبلديات، مصممة وفق معايير السلامة السريرية، ومدققة من حيث العدالة والشفافية، ومتوافقة مع لوائح PDPL وGDPR."
-    }
-  },
-  {
-    id: "finance",
-    en: {
-      label: "Finance, Legal & Compliance",
-      title: "Audit-grade by default.",
-      body: "Six implementations for banks, insurers, law firms, and regulators — every model documented, explainable, and rebuildable. Built to survive Basel, SAMA, DFSA, and EU AI Act scrutiny."
-    },
-    ar: {
-      label: "التمويل والقانون والامتثال",
-      title: "جاهزية فورية للتدقيق والمطابقة بشكل تلقائي.",
-      body: "ستة تطبيقات للمصارف وشركات التأمين والمكاتب القانونية والجهات التنظيمية — جميع النماذج موثّقة، وقابلة للتفسير، وقابلة لإعادة البناء. مصممة لتكون متوافقة مع متطلبات التدقيق مثل Basel وSAMA وDFSA وEU AI Act."
-    }
-  },
-  {
-    id: "manufacturing",
-    en: {
-      label: "Manufacturing & Industrial",
-      title: "Ship faster. Break less.",
-      body: "Six implementations for software companies, telcos, energy operators, and engineering-led organizations — embedding AI directly into the build, run, and operate lifecycle."
-    },
-    ar: {
-      label: "التصنيع والصناعة",
-      title: "إنتاج أسرع. وأعطال أقل.",
-      body: "ستة تطبيقات عملية للمصانع والمشغلين الصناعيين وشركات الطاقة والمؤسسات الهندسية — تدمج الذكاء الاصطناعي مباشرةً في دورة التصميم والتشغيل والتحسين المستمر للعمليات."
-    }
-  }
-] as const;
-
-type UseCaseCategory = (typeof useCaseCategories)[number]["id"];
-type IndustryCategory = Exclude<UseCaseCategory, "all">;
-
 const ICONS: Record<string, React.ReactNode> = {
   "demand-forecasting": <svg width="22" height="22" viewBox="0 0 26 26" fill="none"><path d="M3.25 3.25V20.5833C3.25 21.158 3.47827 21.7091 3.8846 22.1154C4.29093 22.5217 4.84203 22.75 5.41667 22.75H22.75" stroke="currentColor" strokeWidth="2.38" strokeLinecap="round" strokeLinejoin="round"/><path d="M19.5 18.4167V9.75" stroke="currentColor" strokeWidth="2.38" strokeLinecap="round" strokeLinejoin="round"/><path d="M14.083 18.4167V5.41675" stroke="currentColor" strokeWidth="2.38" strokeLinecap="round" strokeLinejoin="round"/><path d="M8.66699 18.4167V15.1667" stroke="currentColor" strokeWidth="2.38" strokeLinecap="round" strokeLinejoin="round"/></svg>,
   "recommendation": <svg width="22" height="22" viewBox="0 0 26 26" fill="none"><path d="M23.8337 7.58325L14.6253 16.7916L9.20866 11.3749L2.16699 18.4166" stroke="currentColor" strokeWidth="2.38" strokeLinecap="round" strokeLinejoin="round"/><path d="M17.333 7.58325H23.833V14.0833" stroke="currentColor" strokeWidth="2.38" strokeLinecap="round" strokeLinejoin="round"/></svg>,
@@ -134,38 +64,6 @@ const ICONS: Record<string, React.ReactNode> = {
   "energy": <svg width="22" height="22" viewBox="0 0 26 26" fill="none"><path d="M4.33312 15.1666C4.12812 15.1673 3.92712 15.1099 3.75349 15.0009C3.57985 14.8919 3.44071 14.7359 3.35222 14.5509C3.26373 14.366 3.22952 14.1598 3.25358 13.9562C3.27764 13.7526 3.35897 13.56 3.48812 13.4008L14.2131 2.35081C14.2936 2.25794 14.4032 2.19519 14.524 2.17285C14.6448 2.15051 14.7697 2.1699 14.878 2.22785C14.9863 2.2858 15.0718 2.37886 15.1202 2.49176C15.1687 2.60465 15.1774 2.73068 15.1448 2.84914L13.0648 9.37081C13.0035 9.53496 12.9829 9.71154 13.0048 9.8854C13.0267 10.0593 13.0904 10.2252 13.1906 10.369C13.2907 10.5128 13.4242 10.6302 13.5797 10.7111C13.7351 10.7919 13.9079 10.8339 14.0831 10.8333H21.6665C21.8715 10.8326 22.0725 10.8901 22.2461 10.9991C22.4197 11.1081 22.5589 11.2641 22.6474 11.449C22.7359 11.6339 22.7701 11.8402 22.746 12.0438C22.7219 12.2474 22.6406 12.4399 22.5115 12.5991L11.7865 23.6491C11.706 23.742 11.5964 23.8048 11.4756 23.8271C11.3547 23.8494 11.2299 23.83 11.1216 23.7721C11.0132 23.7141 10.9278 23.6211 10.8793 23.5082C10.8309 23.3953 10.8222 23.2693 10.8548 23.1508L12.9348 16.6291C12.9961 16.465 13.0167 16.2884 12.9948 16.1145C12.9729 15.9407 12.9092 15.7747 12.809 15.6309C12.7089 15.4871 12.5754 15.3697 12.4199 15.2889C12.2644 15.208 12.0917 15.1661 11.9165 15.1666H4.33312Z" stroke="currentColor" strokeWidth="2.38" strokeLinecap="round" strokeLinejoin="round"/></svg>,
   "worker-safety": <svg width="22" height="22" viewBox="0 0 26 26" fill="none"><path d="M21.6663 14.0834C21.6663 19.5001 17.8747 22.2084 13.368 23.7792C13.132 23.8592 12.8757 23.8554 12.6422 23.7684C8.12467 22.2084 4.33301 19.5001 4.33301 14.0834V6.50008C4.33301 6.21276 4.44714 5.93721 4.65031 5.73405C4.85347 5.53088 5.12902 5.41675 5.41634 5.41675C7.58301 5.41675 10.2913 4.11675 12.1763 2.47008C12.4059 2.274 12.6978 2.16626 12.9997 2.16626C13.3015 2.16626 13.5935 2.274 13.823 2.47008C15.7188 4.12758 18.4163 5.41675 20.583 5.41675C20.8703 5.41675 21.1459 5.53088 21.349 5.73405C21.5522 5.93721 21.6663 6.21276 21.6663 6.50008V14.0834Z" stroke="currentColor" strokeWidth="2.38" strokeLinecap="round" strokeLinejoin="round"/></svg>,
 };
-
-const useCaseCards: Array<{
-  category: IndustryCategory;
-  icon: string;
-  en: { title: string; body: string; tags: [string, string] };
-  ar: { title: string; body: string; tags: [string, string] };
-}> = [
-  { category: "retail", icon: "demand-forecasting", en: { title: "Demand Forecasting", body: "Inventory and demand signals are scattered across channels.", tags: ["Inventory", "Planning"] }, ar: { title: "التنبؤ بالطلب", body: "إشارات الطلب والمخزون موزعة عبر قنوات متعددة.", tags: ["المخزون", "التخطيط"] } },
-  { category: "retail", icon: "recommendation", en: { title: "Dynamic Pricing", body: "Pricing decisions move slower than market changes.", tags: ["Pricing", "Revenue"] }, ar: { title: "التسعير الديناميكي", body: "قرارات التسعير أبطأ من وتيرة تغيرات السوق.", tags: ["التسعير", "الإيرادات"] } },
-  { category: "retail", icon: "customer-copilot", en: { title: "Customer Copilot", body: "Support teams repeat the same answers across channels.", tags: ["Customer Care", "Response Time"] }, ar: { title: "مساعد العملاء الذكي", body: "تكرر فرق الدعم الإجابات نفسها عبر القنوات المختلفة.", tags: ["العملاء", "سرعة الاستجابة"] } },
-  { category: "retail", icon: "content", en: { title: "Content Automation", body: "Teams need consistent content for many products and channels.", tags: ["Content", "Production Speed"] }, ar: { title: "أتمتة المحتوى", body: "تحتاج الفرق إلى محتوى متسق عبر عدد كبير من المنتجات والقنوات.", tags: ["المحتوى", "سرعة الإنتاج"] } },
-  { category: "retail", icon: "computer-vision", en: { title: "In-store Computer Vision", body: "Operations teams need better visibility into shelves and stores.", tags: ["Store Ops", "Loss Prevention"] }, ar: { title: "الرؤية الحاسوبية داخل المتاجر", body: "تحتاج فرق العمليات إلى رؤية أوضح لحالة الأرفف والمتاجر.", tags: ["عمليات المتاجر", "منع الخسائر وسرقة المخزون"] } },
-  { category: "retail", icon: "loyalty", en: { title: "Loyalty Segmentation", body: "Customers receive generic campaigns that do not match behaviour.", tags: ["Retention", "Engagement"] }, ar: { title: "تقسيم العملاء وبرامج الولاء", body: "يتلقى العملاء حملات عامة لا تعكس سلوكهم الفعلي.", tags: ["استبقاء العملاء", "تعزيز التفاعل"] } },
-  { category: "healthcare", icon: "clinical-triage", en: { title: "Clinical Triage", body: "Teams need safer prioritization and faster routing.", tags: ["Patient Care", "Patient Flow"] }, ar: { title: "الفرز الطبي", body: "تحتاج الفرق الطبية إلى تحديد الأولويات وتحويل الحالات بشكل أسرع وأكثر أمانًا.", tags: ["رعاية المرضى", "تدفق وحركة المرضى"] } },
-  { category: "healthcare", icon: "medical-imaging", en: { title: "Medical Imaging Support", body: "Clinical teams need decision support for high-volume imaging workflows.", tags: ["Radiology", "Review Speed"] }, ar: { title: "دعم تحليل الأشعة والصور الطبية", body: "تحتاج الفرق الطبية إلى أدوات دعم لاتخاذ القرار في بيئات التصوير ذات الأحجام الكبيرة.", tags: ["الأشعة", "سرعة المراجعة والتشخيص"] } },
-  { category: "healthcare", icon: "citizen-services", en: { title: "Citizen Services Copilot", body: "Citizens need answers across complex services and regulations.", tags: ["Public Service", "Service Access"] }, ar: { title: "مساعد الخدمات الحكومية", body: "يحتاج المواطنون إلى إجابات واضحة حول الخدمات والأنظمة المعقدة.", tags: ["الخدمات العامة", "الوصول إلى الخدمات"] } },
-  { category: "healthcare", icon: "population-health", en: { title: "Population Health Analytics", body: "Health leaders need insight across programs and communities.", tags: ["Population Health", "Planning"] }, ar: { title: "تحليلات صحة المجتمع", body: "يحتاج صناع القرار إلى رؤى شاملة عبر البرامج والمجتمعات المختلفة.", tags: ["صحة المجتمع", "التخطيط الاستراتيجي"] } },
-  { category: "healthcare", icon: "document-intel", en: { title: "Document Intelligence", body: "Forms and records create manual bottlenecks.", tags: ["Administration", "Processing Speed"] }, ar: { title: "الذكاء الاصطناعي للمستندات والوثائق", body: "تؤدي النماذج والسجلات إلى اختناقات تشغيلية يدوية.", tags: ["الإدارة", "سرعة معالجة المعاملات"] } },
-  { category: "healthcare", icon: "public-forecasting", en: { title: "Public Sector Forecasting", body: "Institutions need to anticipate demand, service pressure, and operational gaps.", tags: ["Service Demand", "Proactive Ops"] }, ar: { title: "التنبؤ في القطاع العام", body: "تحتاج المؤسسات إلى توقع الطلب وضغوط الخدمات والفجوات التشغيلية.", tags: ["الطلب على الخدمات", "العمليات الاستباقية"] } },
-  { category: "finance", icon: "fraud-aml", en: { title: "Fraud and AML Detection", body: "Suspicious patterns are hard to catch manually.", tags: ["AML / KYC", "Detection"] }, ar: { title: "كشف الاحتيال ومكافحة غسل الأموال", body: "يصعب اكتشاف الأنماط المشبوهة يدويًا.", tags: ["مكافحة غسل الأموال / اعرف عميلك", "الرصد الذكي"] } },
-  { category: "finance", icon: "credit-risk", en: { title: "Credit Risk Intelligence", body: "Risk teams need better views of borrower behaviour and financial signals.", tags: ["Credit Risk", "Risk Review"] }, ar: { title: "ذكاء مخاطر الائتمان", body: "تحتاج فرق المخاطر إلى رؤية أعمق لسلوك المقترضين والمؤشرات المالية.", tags: ["مخاطر الائتمان", "مراجعة وتقييم المخاطر"] } },
-  { category: "finance", icon: "contract-review", en: { title: "Contract Review", body: "Legal review is slow and repetitive.", tags: ["Legal", "Workflow Speed"] }, ar: { title: "مراجعة العقود", body: "تستغرق المراجعات القانونية وقتًا طويلًا وتتضمن أعمالًا متكررة.", tags: ["الشؤون القانونية", "سرعة مسار العمل"] } },
-  { category: "finance", icon: "regulatory", en: { title: "Regulatory Reporting", body: "Reporting requires multiple data and document sources.", tags: ["Compliance", "Audit-Ready"] }, ar: { title: "التقارير التنظيمية", body: "يتطلب إعداد التقارير الاعتماد على مصادر بيانات ومستندات متعددة.", tags: ["الامتثال", "الجاهزية للتدقيق الرقابي"] } },
-  { category: "finance", icon: "kyc", en: { title: "KYC Copilot", body: "Onboarding teams need to review identity, documents, and risk signals.", tags: ["Onboarding", "Review Speed"] }, ar: { title: "مساعد اعرف عميلك (KYC)", body: "تحتاج فرق تسجيل العملاء إلى مراجعة الهوية والمستندات ومؤشرات المخاطر.", tags: ["تسجيل وتأهيل العملاء", "سرعة المراجعة"] } },
-  { category: "finance", icon: "compliance", en: { title: "Compliance Surveillance", body: "Teams need to identify risky communication and transaction patterns.", tags: ["Surveillance", "Escalation"] }, ar: { title: "مراقبة الامتثال", body: "تحتاج الفرق إلى اكتشاف أنماط الاتصال والمعاملات عالية المخاطر.", tags: ["الرقابة والمتابعة", "التصعيد والمتابعة"] } },
-  { category: "manufacturing", icon: "predictive-maintenance", en: { title: "Predictive Maintenance", body: "Equipment failures are unpredictable and cause unplanned downtime.", tags: ["Asset Health", "Downtime"] }, ar: { title: "الصيانة التنبؤية", body: "أعطال المعدات غير متوقعة وتؤدي إلى توقفات تشغيلية غير مخططة.", tags: ["سلامة الأصول والآلات", "تقليل وقت التوقف"] } },
-  { category: "manufacturing", icon: "visual-inspection", en: { title: "Visual Quality Inspection", body: "Manual inspection is slow, inconsistent, and hard to scale.", tags: ["Quality", "Defect Detection"] }, ar: { title: "الفحص البصري للجودة", body: "عمليات الفحص اليدوي بطيئة وغير متسقة ويصعب توسيع نطاقها.", tags: ["الجودة", "رصد العيوب المصنعية"] } },
-  { category: "manufacturing", icon: "production-scheduling", en: { title: "Production Scheduling", body: "Schedule optimization requires coordinating many competing constraints.", tags: ["Planning", "Throughput"] }, ar: { title: "جدولة الإنتاج", body: "يتطلب تحسين الجداول التنسيق بين العديد من القيود والمتغيرات.", tags: ["التخطيط", "حجم الإنتاجية الكلية"] } },
-  { category: "manufacturing", icon: "supply-chain", en: { title: "Supply Chain Forecasting", body: "Supply chain variability creates excess stock or shortages.", tags: ["Supply Chain", "Inventory"] }, ar: { title: "التنبؤ بسلسلة الإمداد", body: "تؤدي تقلبات سلسلة الإمداد إلى فائض أو نقص في المخزون.", tags: ["سلاسل الإمداد", "المخزون"] } },
-  { category: "manufacturing", icon: "energy", en: { title: "Energy & Process Optimization", body: "Energy and process inefficiencies are hard to identify in real time.", tags: ["Sustainability", "OEE"] }, ar: { title: "تحسين الطاقة والعمليات", body: "يصعب تحديد الهدر التشغيلي واستهلاك الطاقة غير الفعّال في الوقت الفعلي.", tags: ["الاستدامة", "الفعالية الإجمالية للمعدات (OEE)"] } },
-  { category: "manufacturing", icon: "worker-safety", en: { title: "Worker Safety Monitoring", body: "Safety risks are hard to detect before incidents occur.", tags: ["EHS", "Compliance"] }, ar: { title: "مراقبة سلامة العاملين", body: "يصعب اكتشاف مخاطر السلامة قبل وقوع الحوادث.", tags: ["البيئة والصحة والسلامة (EHS)", "الامتثال"] } },
-];
 
 // Logos ordered by category group; sliced by LOGO_SLICES per active filter.
 // Retail: 0-6 (7), Healthcare: 7-12 (6), Finance: 13-20 (8), Manufacturing: 21-28 (8)
