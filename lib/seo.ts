@@ -17,26 +17,26 @@ type PageText = { title: string; description: string };
 export const pageText: Record<Exclude<PageKey, "prdi">, Record<Locale, PageText>> & { prdi: { en: PageText } } = {
   home: {
     en: {
-      title: "Adopters AI | Enterprise AI systems integrator",
+      title: "Adopters AI | Enterprise AI Systems Integrator & Solutions",
       description:
-        "Adopters helps enterprises move from AI ideas to deployed agents, intelligence platforms, monitored models, and measurable business outcomes."
+        "Enterprise AI systems integrator in Ramallah, Palestine. Adopters AI takes organizations from AI strategy to deployed agents, platforms, and managed AI operations."
     },
     ar: {
-      title: "Adopters AI | مكامل أنظمة الذكاء الاصطناعي للمؤسسات",
+      title: "Adopters AI | حلول وتكامل أنظمة الذكاء الاصطناعي للمؤسسات",
       description:
-        "تساعد Adopters المؤسسات على الانتقال من أفكار الذكاء الاصطناعي إلى وكلاء مُفعّلين، ومنصات ذكاء، ونماذج مراقبة، ونتائج أعمال قابلة للقياس."
+        "Adopters AI مكامل أنظمة ذكاء اصطناعي للمؤسسات في رام الله، فلسطين. ننقل المؤسسات من الاستراتيجية إلى وكلاء مُفعّلين ومنصات ذكاء وتشغيل مُدار للأنظمة."
     }
   },
   services: {
     en: {
-      title: "AI Strategy, Build & Managed Services",
+      title: "Enterprise AI Consulting & Integration Services",
       description:
-        "AI strategy, professional services, and managed services: one production path from strategy to operating AI."
+        "Enterprise AI services from Ramallah, Palestine: AI strategy and governance, pilots, systems integration, data platforms, MLOps, and managed operations."
     },
     ar: {
-      title: "خدمات الذكاء الاصطناعي: الاستراتيجية والبناء والتشغيل",
+      title: "استشارات وخدمات تكامل الذكاء الاصطناعي للمؤسسات",
       description:
-        "استراتيجية الذكاء الاصطناعي، والخدمات الاحترافية، والخدمات المُدارة: مسار واحد من الاستراتيجية إلى تشغيل الذكاء الاصطناعي."
+        "خدمات الذكاء الاصطناعي للمؤسسات من رام الله، فلسطين: الاستراتيجية والحوكمة، والمشاريع التجريبية، وتكامل الأنظمة، ومنصات البيانات، وMLOps، والتشغيل المُدار."
     }
   },
   products: {
@@ -93,14 +93,14 @@ export const pageText: Record<Exclude<PageKey, "prdi">, Record<Locale, PageText>
   },
   contact: {
     en: {
-      title: "Book a call",
+      title: "Book an Enterprise AI Consultation",
       description:
-        "Tell us where you are and we'll help you choose the right AI path: strategy, product demo, build support, or managed operations."
+        "Contact Adopters AI in Ramallah, Palestine. We'll help you choose the right AI path: strategy, product demo, build support, or managed operations."
     },
     ar: {
-      title: "احجز موعد اتصال",
+      title: "احجز استشارة في الذكاء الاصطناعي للمؤسسات",
       description:
-        "أخبرنا أين أنت اليوم، وسنساعدك في اختيار المسار الأنسب للذكاء الاصطناعي: استراتيجية، أو عرض منتج، أو دعم التنفيذ، أو تشغيل مُدار."
+        "تواصل مع Adopters AI في رام الله، فلسطين، وسنساعدك في اختيار المسار الأنسب للذكاء الاصطناعي: استراتيجية، أو عرض منتج، أو دعم التنفيذ، أو تشغيل مُدار."
     }
   }
 };
